@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="pokazKomunikat()">Utwórz konto</button>
+
+<div id="popup" style="
+    display:none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4caf50;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+">
+    Utworzyłeś konto ✔️
+
+    <script>
+function pokazKomunikat() {
+    const popup = document.getElementById("popup");
+    popup.style.display = "block";
+
+    // schowa po 3 sekundach
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 3000);
+}
+</script>
+</div>
+</body>
+</html>

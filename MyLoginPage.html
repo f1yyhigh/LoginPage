@@ -1,0 +1,61 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="MyLoginPage.css">
+</head>
+<body>
+    <div>
+        <h1>Login</h1> <br>
+        <img src="profilepic.png" alt="profile_picture">
+        <form method="get">
+        <input type="text" placeholder="Email or Nickname" id="Email" required
+        pattern="(^[a-zA-Z0-9_]{5,40}$)|(^.+@>+\..+$)">
+        <input type="password" placeholder="Password" id="haslo" min="8" required>
+        <!-- <label>
+            <input type="checkbox" value="Remember me" id="rememberbtn">Remember me 
+            <a href="#">Reset password</a>
+        </label> -->
+        <label class="pill-switch">
+            <input type="checkbox">
+            <span class="pill"></span>
+            <span class="pill-text">Remember me</span>
+            <a href="#" class="reset-link"><b>Forgot password?</b></a> <br> <br>
+        </label>
+        <button type="submit">Login</button>
+        <label> <br>
+        Don't have an account? <a href="registerpage.html"><b>Register</b></a>
+        </label>
+        </form>
+        
+    </div>
+    <script>
+        const Email = document.getElementById('Email');
+        Email.addEventListener("invalid", function(){
+            if (Email.value.length < 5) {
+                Email.setCustomValidity("Please enter your username or email");
+            } else {
+                Email.setCustomValidity("");
+            }
+        });
+        Email.addEventListener("input", function () {
+    Email.setCustomValidity("");
+});
+
+
+    const haslo = document.getElementById('haslo');
+    haslo.addEventListener("invalid", function(){
+        if(haslo.value.length < 8) {
+            haslo.setCustomValidity("Please enter your password");
+        } else {
+            haslo.setCustomValidity("");
+        }
+    });
+    haslo.addEventListener("input", function(){
+        haslo.setCustomValidity("");
+    });
+    </script>
+</body>
+</html>
